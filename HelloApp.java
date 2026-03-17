@@ -1,17 +1,17 @@
 /**
-* HelloApp.java-A simple Java application that greets the user by name if
-* provided as a command-line argument,or defaults to greeting "World" if no name is given
-* given. This use case demonstrates how to handle optional command-line arguments and 
-* provide default values in Java.
+* HelloApp UC4 A simple Java application that greets multiple users by name if
+* provided as command-line arguments, or defaults to greeting "World" if no names are given.
 * 
-* UC3: Provide a default value if no argument is passed
+* UC4: Greet Multiple Users using Command-Line Arguments
 *
-* If a name is provided → Hello, Name!
-* If no name is provided → Hello, World!
+* If names are provided:
+*   Hello, name1, name2, name3!
+*
+* If no names are provided:
+*   Hello, World!
 *
 * @author Developer
-* @version 3.0
-*
+* @version 4.0
 * 
 */
 
@@ -19,15 +19,22 @@ public class HelloApp {
 
     public static void main(String[] args) {
 
-        // Default name
-        String name = "World";
+        String name = "World"; // default value
 
-        // Check if command-line argument exists
         if (args.length > 0) {
-            name = args[0];
+
+            StringBuilder nameBuilder = new StringBuilder();
+
+            for (int i = 0; i < args.length; i++) {
+                nameBuilder.append(args[i]);
+
+                if (i < args.length - 1) {
+                    nameBuilder.append(", ");
+                }
+            }
+            name = nameBuilder.toString();
         }
 
-        // Display greeting
         System.out.println("Hello, " + name + "!");
     }
 }
