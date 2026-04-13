@@ -25,18 +25,15 @@ public class HelloApp {
 
             StringBuilder nameBuilder = new StringBuilder();
 
-            // Add all names with comma
             for (String n : args) {
                 nameBuilder.append(n).append(", ");
             }
 
-            // Remove last ", "
             if (nameBuilder.length() > 0) {
                 name = nameBuilder.substring(0, nameBuilder.length() - 2);
             }
         }
 
-        // Output
         System.out.println("Hello, " + name + "!");
     }
 }
