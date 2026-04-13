@@ -13,14 +13,12 @@
  * @author Developer
  * @version 6.0
  */
-
 public class HelloApp {
 
     public static void main(String[] args) {
 
-        String name = "World"; // default value
+        String name = "World"; // default
 
-        // If arguments are provided
         if (args.length > 0) {
 
             StringBuilder nameBuilder = new StringBuilder();
@@ -29,9 +27,7 @@ public class HelloApp {
                 nameBuilder.append(n).append(", ");
             }
 
-            if (nameBuilder.length() > 0) {
-                name = nameBuilder.substring(0, nameBuilder.length() - 2);
-            }
+            name = nameBuilder.substring(0, nameBuilder.length() - 2);
         }
 
         System.out.println("Hello, " + name + "!");
