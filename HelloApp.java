@@ -1,8 +1,8 @@
 /**
  * HelloApp.java
  *
- * UC5: Display "Hello" with Multiple Command-Line Arguments
- * using Enhanced For Loop or Default Message
+ * UC6: Display "Hello" with Multiple Command-Line Arguments
+ * using substring to remove trailing delimiter
  *
  * If names are provided:
  *   Hello, name1, name2, name3!
@@ -11,7 +11,7 @@
  *   Hello, World!
  *
  * @author Developer
- * @version 5.0
+ * @version 6.0
  */
 
 public class HelloApp {
@@ -24,21 +24,19 @@ public class HelloApp {
         if (args.length > 0) {
 
             StringBuilder nameBuilder = new StringBuilder();
-            boolean first = true;
 
+            // Add all names with comma
             for (String n : args) {
-
-                if (!first) {
-                    nameBuilder.append(", ");
-                }
-
-                nameBuilder.append(n);
-                first = false;
+                nameBuilder.append(n).append(", ");
             }
 
-            name = nameBuilder.toString();
+            // Remove last ", "
+            if (nameBuilder.length() > 0) {
+                name = nameBuilder.substring(0, nameBuilder.length() - 2);
+            }
         }
 
+        // Output
         System.out.println("Hello, " + name + "!");
     }
 }
